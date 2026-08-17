@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#f5e6d3" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>شکرستان</title>
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIu2YjOaDiuadoe2YjCIsCiAgInNob3J0X25hbWUiOiAi2YyM5oOK5p2h7ZiMIiwKICAiZGVzY3JpcHRpb24iOiAi2YjZgdmI2YrZhtivINmI2YIg2YbbjtmIINmF2K7ZhiDYrNmE2K3Yp9mEINmK2KfYr9inINin2YTYs9io2Kcg2YjYp9mG2YjYpyDZgdmK2KfYqNmK2KciLAogICJzdGFydF91cmwiOiAiLiIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiI2Y1ZTZkMyIsCiAgInRoZW1lX2NvbG9yIjogIiNmNWU2ZDMiLAogICJpY29ucyI6IFsKICAgIHsKICAgICAgInNyYyI6ICJkYXRhOmltYWdlL3N2Zyt4bWwsJTNDc3ZnIHhtbG5zPSdodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2Zycgdmlld0JveD0nMCAwIDEwMCAxMDAnJTNFJTNDcmVjdCB3aWR0aD0nMTAwJyBoZWlnaHQ9JzEwMCcgcng9JzIwJyBmaWxsPSclMjNmNWU2ZDMnLyUzRSUzQ2NpcmNsZSBjeD0nNTAnIGN5PSc0MCcgcj0nMjAnIGZpbGw9JyUyM2M5MzkzMCcvJTNFJTNDY2lyY2xlIGN4PSc1MCcgY3k9JzcwJyByPScyMCcgZmlsbD0nJTIzZDRhMDE3Jy8lM0UlM0NwYXRoIGQ9J00zMCAzMCBMNzAgMzAgTDYwIDUwIEw0MCA1MCBaJyBmaWxsPSclMjMxYWI5Y2MnLyUzRSUzQy9zdmclM0UiLAogICAgICAic2l6ZXMiOiAiNTEyeDUxMiIsCiAgICAgICJ0eXBlIjogImltYWdlL3N2Zyt4bWwiLAogICAgICAicHVycG9zZSI6ICJhbnkgbWFzayBhbnlsYW5nIgogICAgfQogIF0KfQ==" />
+
+    <!-- Vazirmatn Font -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+
+    <style>
+        /* ========== RESET & BASE ========== */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --beige: #f5e6d3;
+            --beige-light: #faf0e6;
+            --beige-dark: #e8d5c0;
+            --terracotta: #c0392b;
+            --terracotta-light: #e67e6b;
+            --terracotta-dark: #922b21;
+            --turquoise: #1abc9c;
+            --turquoise-light: #48c9b0;
+            --turquoise-dark: #148f77;
+            --gold: #d4a017;
+            --gold-light: #f0c850;
+            --gold-dark: #b8860b;
+            --brown: #5d4037;
+            --brown-light: #8d6e63;
+            --brown-dark: #3e2723;
+            --cream: #fdf8f0;
+            --shadow-warm: 0 4px 20px rgba(93, 64, 55, 0.15);
+            --border-hand: 3px double var(--brown-light);
+            --radius-hand: 16px 8px 16px 8px;
+            --font: 'Vazirmatn', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html,
+        body {
+            font-family: var(--font);
+            background: var(--beige);
+            color: var(--brown-dark);
+            direction: rtl;
+            height: 100%;
+            overflow: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* ========== SCROLLBAR ========== */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--beige-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--terracotta);
+            border-radius: 8px;
+        }
+
+        /* ========== UTILITY ========== */
+        .hidden {
+            display: none !important;
+        }
+        .flex-center {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .flex-col {
+            display: flex;
+            flex-direction: column;
+        }
+        .gap-1 {
+            gap: 8px;
+        }
+        .gap-2 {
+            gap: 16px;
+        }
+        .gap-3 {
+            gap: 24px;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .w-full {
+            width: 100%;
+        }
+        .relative {
+            position: relative;
+        }
+        .mt-1 {
+            margin-top: 8px;
+        }
+        .mt-2 {
+            margin-top: 16px;
+        }
+        .mt-3 {
+            margin-top: 24px;
+        }
+        .mb-2 {
+            margin-bottom: 16px;
+        }
+        .p-2 {
+            padding: 16px;
+        }
+        .p-3 {
+            padding: 24px;
+        }
+        .rounded-hand {
+            border-radius: var(--radius-hand);
+        }
+
+        /* ========== SPLASH ========== */
+        #splash {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: var(--beige);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease;
+        }
+        #splash.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #splash .mascot {
+            font-size: 80px;
+            background: var(--gold-light);
+            border-radius: 50%;
+            padding: 20px;
+            box-shadow: 0 8px 30px rgba(212, 160, 23, 0.3);
+            animation: float 2.5s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-16px);
+            }
+        }
+        #splash h1 {
+            font-size: 2.4rem;
+            color: var(--terracotta);
+            margin-top: 20px;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 0 var(--gold-light);
+        }
+        #splash p {
+            color: var(--brown-light);
+            font-size: 1rem;
+            margin-top: 4px;
+        }
+        .splash-spinner {
+            margin-top: 30px;
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--beige-dark);
+            border-top-color: var(--terracotta);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ========== AUTH ========== */
+        #auth {
+            position: fixed;
+            inset: 0;
+            z-index: 9998;
+            background: var(--beige);
+            overflow-y: auto;
+            padding: 40px 20px 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.6s ease;
+        }
+        #auth.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #auth .auth-card {
+            max-width: 400px;
+            width: 100%;
+            background: var(--cream);
+            border: var(--border-hand);
+            border-radius: var(--radius-hand);
+            padding: 30px 24px;
+            box-shadow: var(--shadow-warm);
+            position: relative;
+        }
+        #auth .auth-card::before {
+            content: '✦ ✦ ✦';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--beige);
+            padding: 0 12px;
+            color: var(--gold);
+            font-size: 14px;
+            letter-spacing: 4px;
+        }
+        #auth .auth-mascot {
+            font-size: 56px;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+        #auth h2 {
+            text-align: center;
+            color: var(--terracotta);
+            font-size: 1.6rem;
+            margin-bottom: 4px;
+        }
+        #auth .sub {
+            text-align: center;
+            color: var(--brown-light);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+        .auth-tabs {
+            display: flex;
+            background: var(--beige-dark);
+            border-radius: 40px;
+            padding: 4px;
+            margin-bottom: 20px;
+        }
+        .auth-tabs button {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 10px 0;
+            font-family: var(--font);
+            font-size: 0.95rem;
+            border-radius: 40px;
+            cursor: pointer;
+            color: var(--brown-light);
+            transition: all 0.3s;
+        }
+        .auth-tabs button.active {
+            background: var(--terracotta);
+            color: #fff;
+            box-shadow: 0 2px 12px rgba(192, 57, 43, 0.3);
+        }
+        .auth-form label {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--brown);
+            margin-bottom: 4px;
+        }
+        .auth-form input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--beige-dark);
+            border-radius: 12px;
+            font-family: var(--font);
+            font-size: 1rem;
+            background: var(--beige-light);
+            direction: rtl;
+            transition: border 0.3s;
+        }
+        .auth-form input:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+        .auth-form .input-group {
+            margin-bottom: 16px;
+        }
+        .auth-form .otp-row {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+        }
+        .auth-form .otp-row input {
+            width: 48px;
+            text-align: center;
+            font-size: 1.4rem;
+            padding: 8px 0;
+        }
+        .btn-primary {
+            width: 100%;
+            padding: 14px;
+            background: var(--terracotta);
+            color: #fff;
+            border: none;
+            border-radius: 40px;
+            font-family: var(--font);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 16px rgba(192, 57, 43, 0.3);
+        }
+        .btn-primary:hover {
+            background: var(--terracotta-dark);
+            transform: scale(1.02);
+        }
+        .btn-primary:active {
+            transform: scale(0.97);
+        }
+        .btn-gold {
+            background: var(--gold);
+            box-shadow: 0 4px 16px rgba(212, 160, 23, 0.3);
+        }
+        .btn-gold:hover {
+            background: var(--gold-dark);
+        }
+        .auth-otp-hint {
+            font-size: 0.8rem;
+            color: var(--brown-light);
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        /* ========== APP SHELL ========== */
+        #app {
+            display: none;
+            height: 100%;
+            flex-direction: column;
+            background: var(--beige-light);
+        }
+        #app.active {
+            display: flex;
+        }
+
+        /* ========== HEADER ========== */
+        .app-header {
+            background: var(--beige);
+            padding: 12px 16px 8px;
+            border-bottom: 3px double var(--beige-dark);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .app-header .brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .app-header .brand .mascot-sm {
+            font-size: 28px;
+        }
+        .app-header .brand h1 {
+            font-size: 1.2rem;
+            color: var(--terracotta);
+            letter-spacing: 1px;
+        }
+        .app-header .header-actions {
+            display: flex;
+            gap: 12px;
+            font-size: 1.2rem;
+        }
+        .app-header .header-actions span {
+            cursor: pointer;
+        }
+
+        /* ========== PAGE CONTENT ========== */
+        .page-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 16px 90px;
+            scroll-behavior: smooth;
+        }
+        .page {
+            display: none;
+            animation: fadeUp 0.35s ease;
+        }
+        .page.active {
+            display: block;
+        }
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========== BOTTOM NAV ========== */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--cream);
+            border-top: 3px double var(--beige-dark);
+            display: flex;
+            justify-content: space-around;
+            padding: 6px 0 env(safe-area-inset-bottom, 8px);
+            z-index: 200;
+            flex-shrink: 0;
+            box-shadow: 0 -4px 20px rgba(93, 64, 55, 0.08);
+        }
+        .bottom-nav .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            background: none;
+            border: none;
+            font-family: var(--font);
+            font-size: 0.6rem;
+            color: var(--brown-light);
+            cursor: pointer;
+            padding: 4px 8px;
+            transition: all 0.2s;
+            position: relative;
+            min-width: 44px;
+        }
+        .bottom-nav .nav-item .icon {
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+        .bottom-nav .nav-item .label {
+            font-size: 0.55rem;
+            letter-spacing: 0.3px;
+        }
+        .bottom-nav .nav-item.active {
+            color: var(--terracotta);
+        }
+        .bottom-nav .nav-item.active::after {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: 30%;
+            right: 30%;
+            height: 3px;
+            background: var(--gold);
+            border-radius: 4px;
+        }
+        .bottom-nav .nav-item:active {
+            transform: scale(0.92);
+        }
+
+        /* ========== CARDS ========== */
+        .card {
+            background: var(--cream);
+            border: var(--border-hand);
+            border-radius: var(--radius-hand);
+            padding: 16px 18px;
+            box-shadow: var(--shadow-warm);
+            margin-bottom: 16px;
+            transition: transform 0.2s;
+        }
+        .card:active {
+            transform: scale(0.98);
+        }
+        .card-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--terracotta);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .card-title .badge {
+            font-size: 0.6rem;
+            background: var(--gold-light);
+            padding: 2px 10px;
+            border-radius: 40px;
+            color: var(--brown-dark);
+        }
+        .card-sub {
+            font-size: 0.8rem;
+            color: var(--brown-light);
+        }
+        .card .meta {
+            font-size: 0.7rem;
+            color: var(--brown-light);
+            margin-top: 4px;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            background: linear-gradient(145deg, var(--beige), var(--beige-dark));
+            border: var(--border-hand);
+            border-radius: var(--radius-hand);
+            padding: 24px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '✦';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 60px;
+            color: var(--gold-light);
+            opacity: 0.2;
+            transform: rotate(20deg);
+        }
+        .hero .hero-mascot {
+            font-size: 64px;
+            flex-shrink: 0;
+            animation: float 3s ease-in-out infinite;
+        }
+        .hero .hero-text h2 {
+            font-size: 1.2rem;
+            color: var(--terracotta);
+        }
+        .hero .hero-text p {
+            font-size: 0.9rem;
+            color: var(--brown-light);
+        }
+
+        /* ========== NOTES GRID ========== */
+        .notes-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .note-card {
+            background: var(--cream);
+            border: 2px solid var(--beige-dark);
+            border-radius: 14px 6px 14px 6px;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .note-card:active {
+            transform: scale(0.96);
+        }
+        .note-card .cover {
+            height: 80px;
+            border-radius: 10px 4px 10px 4px;
+            background: var(--beige-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--beige), var(--gold-light));
+        }
+        .note-card .n-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--brown-dark);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .note-card .n-sub {
+            font-size: 0.65rem;
+            color: var(--brown-light);
+        }
+        .note-card .n-date {
+            font-size: 0.55rem;
+            color: var(--brown-light);
+            margin-top: 4px;
+        }
+
+        /* ========== VIDEO LIST ========== */
+        .video-item {
+            display: flex;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px dashed var(--beige-dark);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .video-item:active {
+            background: var(--beige);
+            border-radius: 8px;
+        }
+        .video-item .thumb {
+            width: 80px;
+            height: 60px;
+            border-radius: 10px 4px 10px 4px;
+            background: var(--beige-dark);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            background: linear-gradient(135deg, var(--gold-light), var(--turquoise-light));
+        }
+        .video-item .v-info {
+            flex: 1;
+        }
+        .video-item .v-info .v-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .video-item .v-info .v-meta {
+            font-size: 0.7rem;
+            color: var(--brown-light);
+        }
+
+        /* ========== GROUP ========== */
+        .group-card {
+            background: var(--cream);
+            border: var(--border-hand);
+            border-radius: var(--radius-hand);
+            padding: 16px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .group-card:active {
+            transform: scale(0.98);
+        }
+        .group-card .g-name {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--terracotta);
+        }
+        .group-card .g-meta {
+            font-size: 0.75rem;
+            color: var(--brown-light);
+        }
+
+        /* ========== KANBAN ========== */
+        .kanban {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding: 4px 0 12px;
+        }
+        .kanban-col {
+            min-width: 160px;
+            flex: 1;
+            background: var(--beige-light);
+            border-radius: 12px 4px 12px 4px;
+            padding: 10px;
+            border: 2px dashed var(--beige-dark);
+        }
+        .kanban-col h4 {
+            font-size: 0.8rem;
+            color: var(--brown);
+            margin-bottom: 8px;
+            text-align: center;
+        }
+        .kanban-task {
+            background: var(--cream);
+            border-radius: 8px 4px 8px 4px;
+            padding: 8px 10px;
+            margin-bottom: 6px;
+            font-size: 0.75rem;
+            border-right: 4px solid var(--gold);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+        .kanban-task .task-assign {
+            font-size: 0.6rem;
+            color: var(--brown-light);
+        }
+
+        /* ========== CHAT ========== */
+        .chat-messages {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 4px 0 12px;
+        }
+        .chat-msg {
+            max-width: 80%;
+            padding: 10px 14px;
+            border-radius: 16px 4px 16px 4px;
+            font-size: 0.9rem;
+            background: var(--cream);
+            border: 1px solid var(--beige-dark);
+            align-self: flex-start;
+        }
+        .chat-msg.own {
+            align-self: flex-end;
+            background: var(--turquoise-light);
+            border-color: var(--turquoise);
+            color: #fff;
+            border-radius: 4px 16px 4px 16px;
+        }
+        .chat-msg .msg-user {
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: var(--terracotta);
+            margin-bottom: 2px;
+        }
+        .chat-msg.own .msg-user {
+            color: #fff;
+        }
+        .chat-msg .msg-time {
+            font-size: 0.55rem;
+            color: var(--brown-light);
+            margin-top: 2px;
+            text-align: left;
+        }
+        .chat-msg.own .msg-time {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        .chat-input-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .chat-input-row input {
+            flex: 1;
+            padding: 10px 14px;
+            border: 2px solid var(--beige-dark);
+            border-radius: 40px;
+            font-family: var(--font);
+            font-size: 0.9rem;
+            background: var(--cream);
+            direction: rtl;
+        }
+        .chat-input-row input:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+        .chat-input-row button {
+            padding: 10px 18px;
+            background: var(--terracotta);
+            color: #fff;
+            border: none;
+            border-radius: 40px;
+            font-family: var(--font);
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        .chat-input-row button:active {
+            transform: scale(0.95);
+        }
+        .chat-anon-note {
+            background: var(--gold-light);
+            padding: 10px 14px;
+            border-radius: 12px 4px 12px 4px;
+            font-size: 0.8rem;
+            color: var(--brown-dark);
+            text-align: center;
+            margin-bottom: 12px;
+            border: 2px dashed var(--gold);
+        }
+
+        /* ========== PROFILE ========== */
+        .profile-avatar {
+            font-size: 64px;
+            text-align: center;
+            margin-bottom: 4px;
+        }
+        .profile-name {
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--terracotta);
+        }
+        .profile-detail {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px dashed var(--beige-dark);
+            font-size: 0.9rem;
+        }
+        .profile-detail .label {
+            color: var(--brown-light);
+        }
+        .profile-detail .value {
+            font-weight: 600;
+        }
+        .logout-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--terracotta);
+            color: #fff;
+            border: none;
+            border-radius: 40px;
+            font-family: var(--font);
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 12px;
+            box-shadow: 0 4px 16px rgba(192, 57, 43, 0.25);
+        }
+        .logout-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* ========== TOAST ========== */
+        #toast {
+            position: fixed;
+            bottom: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--brown-dark);
+            color: var(--cream);
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-family: var(--font);
+            font-size: 0.9rem;
+            z-index: 999;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+            pointer-events: none;
+            max-width: 90%;
+            text-align: center;
+        }
+        #toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(-8px);
+        }
+
+        /* ========== DETAIL OVERLAY ========== */
+        #detail-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 500;
+            background: rgba(62, 39, 35, 0.6);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 20px;
+        }
+        #detail-overlay.open {
+            display: flex;
+        }
+        #detail-overlay .detail-card {
+            max-width: 500px;
+            width: 100%;
+            max-height: 85vh;
+            background: var(--cream);
+            border: var(--border-hand);
+            border-radius: var(--radius-hand);
+            padding: 24px 20px 20px;
+            overflow-y: auto;
+            animation: slideUp 0.35s ease;
+            position: relative;
+        }
+        @keyframes slideUp {
+            from {
+                transform: translateY(40px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        #detail-overlay .close-detail {
+            position: sticky;
+            top: 0;
+            float: left;
+            background: var(--beige-dark);
+            border: none;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--brown-dark);
+        }
+        #detail-overlay .close-detail:active {
+            transform: scale(0.9);
+        }
+        .detail-cover {
+            font-size: 48px;
+            text-align: center;
+            margin: 8px 0 12px;
+        }
+        .detail-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--terracotta);
+        }
+        .detail-meta {
+            font-size: 0.8rem;
+            color: var(--brown-light);
+            margin: 4px 0 8px;
+        }
+        .detail-desc {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin: 8px 0;
+            color: var(--brown);
+        }
+        .detail-changelog {
+            background: var(--beige-light);
+            padding: 10px 14px;
+            border-radius: 10px 4px 10px 4px;
+            font-size: 0.8rem;
+            margin: 8px 0;
+            border-right: 4px solid var(--gold);
+        }
+        .detail-download-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--turquoise);
+            color: #fff;
+            border: none;
+            border-radius: 40px;
+            font-family: var(--font);
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 10px;
+            box-shadow: 0 4px 16px rgba(26, 188, 156, 0.3);
+        }
+        .detail-download-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (min-width: 600px) {
+            .notes-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .page-content {
+                padding: 24px 32px 100px;
+                max-width: 720px;
+                margin: 0 auto;
+            }
+            .bottom-nav .nav-item .label {
+                font-size: 0.7rem;
+            }
+            .bottom-nav .nav-item .icon {
+                font-size: 1.8rem;
+            }
+        }
+        @media (max-width: 380px) {
+            .notes-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+            .note-card .cover {
+                height: 60px;
+                font-size: 24px;
+            }
+            .note-card .n-title {
+                font-size: 0.7rem;
+            }
+            .hero .hero-mascot {
+                font-size: 44px;
+            }
+            .hero .hero-text h2 {
+                font-size: 1rem;
+            }
+            .bottom-nav .nav-item {
+                padding: 2px 4px;
+                min-width: 36px;
+            }
+            .bottom-nav .nav-item .icon {
+                font-size: 1.2rem;
+            }
+            .bottom-nav .nav-item .label {
+                font-size: 0.45rem;
+            }
+        }
+
+        /* ========== DECORATIVE ========== */
+        .pattern-divider {
+            text-align: center;
+            color: var(--gold);
+            font-size: 0.8rem;
+            letter-spacing: 6px;
+            margin: 8px 0 12px;
+            opacity: 0.6;
+        }
+        .hand-drawn-border {
+            border: 3px double var(--beige-dark);
+            border-radius: var(--radius-hand);
+            padding: 12px;
+            position: relative;
+        }
+        .hand-drawn-border::after {
+            content: '❧';
+            position: absolute;
+            bottom: -10px;
+            left: 20px;
+            color: var(--gold);
+            font-size: 16px;
+            background: var(--beige-light);
+            padding: 0 6px;
+        }
+
+        /* Tab sub-nav for chat */
+        .sub-tabs {
+            display: flex;
+            gap: 4px;
+            background: var(--beige-dark);
+            border-radius: 40px;
+            padding: 4px;
+            margin-bottom: 16px;
+        }
+        .sub-tabs button {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 8px 0;
+            font-family: var(--font);
+            font-size: 0.8rem;
+            border-radius: 40px;
+            cursor: pointer;
+            color: var(--brown-light);
+            transition: all 0.3s;
+        }
+        .sub-tabs button.active {
+            background: var(--gold);
+            color: #fff;
+            box-shadow: 0 2px 12px rgba(212, 160, 23, 0.3);
+        }
+        .sub-page {
+            display: none;
+        }
+        .sub-page.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== SPLASH ==================== -->
+    <div id="splash">
+        <div class="mascot">🧔🏽</div>
+        <h1>شکرستان</h1>
+        <p>به شهر دانش خوش آمدی رفیق!</p>
+        <div class="splash-spinner"></div>
+    </div>
+
+    <!-- ==================== TOAST ==================== -->
+    <div id="toast"></div>
+
+    <!-- ==================== AUTH ==================== -->
+    <div id="auth">
+        <div class="auth-card">
+            <div class="auth-mascot">🧔🏽</div>
+            <h2>به شکرستان خوش آمدید</h2>
+            <p class="sub">با اسکندر همراه شو در شهر دانش</p>
+
+            <div class="auth-tabs">
+                <button class="active" data-tab="phone">📱 تلفن</button>
+                <button data-tab="email">✉️ ایمیل</button>
+            </div>
+
+            <!-- Phone Form -->
+            <form class="auth-form" id="phone-form">
+                <div class="input-group">
+                    <label>شماره تلفن</label>
+                    <input type="tel" placeholder="۰۹۱۲ ۳۴۵ ۶۷۸۹" value="۰۹۱۲۳۴۵۶۷۸۹" />
+                </div>
+                <div class="input-group" id="phone-otp-group" style="display:none;">
+                    <label>کد تایید</label>
+                    <div class="otp-row">
+                        <input type="text" maxlength="1" class="otp" />
+                        <input type="text" maxlength="1" class="otp" />
+                        <input type="text" maxlength="1" class="otp" />
+                        <input type="text" maxlength="1" class="otp" />
+                        <input type="text" maxlength="1" class="otp" />
+                        <input type="text" maxlength="1" class="otp" />
+                    </div>
+                </div>
+                <button type="button" class="btn-primary" id="phone-login-btn">ورود با تلفن</button>
+                <p class="auth-otp-hint">کد تایید به شماره شما ارسال خواهد شد</p>
+            </form>
+
+            <!-- Email Form -->
+            <form class="auth-form hidden" id="email-form">
+                <div class="input-group">
+                    <label>آدرس ایمیل</label>
+                    <input type="email" placeholder="example@mail.com" value="student@shakeristan.ir" />
+                </div>
+                <div class="input-group" id="email-otp-group" style="display:none;">
+                    <label>کد تایید</label>
+                    <div class="otp-row">
+                        <input type="text" maxlength="1" class="otp" />
+                        <input type="text" maxlength="1" class="otp" />
+                        <input type="text" maxlength="1" class="otp" />
+                        <input type="text" maxlength="1" class="otp" />
+                        <input type="text" maxlength="1" class="otp" />
+                        <input type="text" maxlength="1" class="otp" />
+                    </div>
+                </div>
+                <button type="button" class="btn-primary" id="email-login-btn">ورود با ایمیل</button>
+                <p class="auth-otp-hint">کد تایید به ایمیل شما ارسال خواهد شد</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== APP ==================== -->
+    <div id="app">
+
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="brand">
+                <span class="mascot-sm">🧔🏽</span>
+                <h1>شکرستان</h1>
+            </div>
+            <div class="header-actions">
+                <span title="جستجو">🔍</span>
+                <span title="اعلان‌ها">🔔</span>
+            </div>
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <div class="page-content" id="page-content">
+
+            <!-- ========== HOME ========== -->
+            <div class="page active" id="page-home">
+                <!-- Hero -->
+                <div class="hero">
+                    <div class="hero-mascot">🧔🏽</div>
+                    <div class="hero-text">
+                        <h2>سلام رفیق! 👋</h2>
+                        <p>به شهر دانش خوش آمدی. اسکندر همراه توست!</p>
+                    </div>
+                </div>
+
+                <!-- Announcements -->
+                <div class="card">
+                    <div class="card-title">📢 اخبار و اطلاعیه‌ها <span class="badge">جدید</span></div>
+                    <div id="announcements-list"></div>
+                </div>
+
+                <!-- Quick Access -->
+                <div class="card">
+                    <div class="card-title">⚡ دسترسی سریع</div>
+                    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+                        <span style="background:var(--beige-dark);padding:6px 16px;border-radius:40px;font-size:0.8rem;">📚 جزوه‌ها</span>
+                        <span style="background:var(--beige-dark);padding:6px 16px;border-radius:40px;font-size:0.8rem;">🎥 ویدیوها</span>
+                        <span style="background:var(--beige-dark);padding:6px 16px;border-radius:40px;font-size:0.8rem;">👥 گروه‌ها</span>
+                    </div>
+                </div>
+
+                <!-- New Notes -->
+                <div class="card">
+                    <div class="card-title">📄 جزوه‌های جدید</div>
+                    <div class="notes-grid" id="home-notes"></div>
+                </div>
+
+                <!-- Latest Videos -->
+                <div class="card">
+                    <div class="card-title">🎬 ویدیوهای کلاس</div>
+                    <div id="home-videos"></div>
+                </div>
+
+                <!-- Collaboration Calls -->
+                <div class="card">
+                    <div class="card-title">🤝 فراخوان همکاری</div>
+                    <div id="collab-calls"></div>
+                </div>
+            </div>
+
+            <!-- ========== NOTES ========== -->
+            <div class="page" id="page-notes">
+                <div style="display:flex;gap:8px;margin-bottom:16px;">
+                    <input type="text" placeholder="جستجوی جزوه‌ها..." style="flex:1;padding:10px 14px;border:2px solid var(--beige-dark);border-radius:40px;font-family:var(--font);background:var(--cream);font-size:0.9rem;" id="note-search" />
+                    <button style="padding:10px 16px;background:var(--gold);border:none;border-radius:40px;font-family:var(--font);font-size:0.9rem;cursor:pointer;">🔍</button>
+                </div>
+                <div class="notes-grid" id="notes-grid"></div>
+            </div>
+
+            <!-- ========== VIDEOS ========== -->
+            <div class="page" id="page-videos">
+                <div class="card">
+                    <div class="card-title">🎥 ویدیوهای آموزشی</div>
+                    <div id="videos-list"></div>
+                </div>
+            </div>
+
+            <!-- ========== GROUPS ========== -->
+            <div class="page" id="page-groups">
+                <div id="groups-list"></div>
+                <div id="group-detail" style="display:none;">
+                    <button id="back-to-groups" style="background:none;border:none;font-family:var(--font);font-size:0.9rem;color:var(--terracotta);cursor:pointer;margin-bottom:12px;">← بازگشت به گروه‌ها</button>
+                    <div id="group-detail-content"></div>
+                </div>
+            </div>
+
+            <!-- ========== CHAT ========== -->
+            <div class="page" id="page-chat">
+                <div class="sub-tabs">
+                    <button class="active" data-sub="public">💬 عمومی</button>
+                    <button data-sub="anonymous">🕵️ ناشناس</button>
+                </div>
+                <!-- Public Chat -->
+                <div class="sub-page active" id="sub-public">
+                    <div class="chat-messages" id="public-chat"></div>
+                    <div class="chat-input-row">
+                        <input type="text" placeholder="پیام خود را بنویسید..." id="public-msg-input" />
+                        <button id="public-send-btn">ارسال</button>
+                    </div>
+                </div>
+                <!-- Anonymous Chat -->
+                <div class="sub-page" id="sub-anonymous">
+                    <div class="chat-anon-note">🕵️ هویت شما برای سازندگان ناشناس می‌ماند</div>
+                    <div class="chat-messages" id="anon-chat"></div>
+                    <div class="chat-input-row">
+                        <input type="text" placeholder="پیام ناشناس..." id="anon-msg-input" />
+                        <button id="anon-send-btn">ارسال</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== PROFILE ========== -->
+            <div class="page" id="page-profile">
+                <div class="card">
+                    <div class="profile-avatar">🧔🏽</div>
+                    <div class="profile-name">کاربر شکرستان</div>
+                    <div style="text-align:center;color:var(--brown-light);font-size:0.8rem;">عضو از ۱۴۰۲</div>
+                    <div class="pattern-divider">✦ ✦ ✦</div>
+                    <div class="profile-detail"><span class="label">📱 تلفن</span><span class="value">۰۹۱۲ ••• ••• ۷۸۹</span></div>
+                    <div class="profile-detail"><span class="label">✉️ ایمیل</span><span class="value">s•••••@shakeristan.ir</span></div>
+                    <div class="profile-detail"><span class="label">📱 نسخه برنامه</span><span class="value">۲.۱.۰</span></div>
+                    <div class="profile-detail"><span class="label">📥 محتوای آفلاین</span><span class="value">۳ جزوه • ۲ ویدیو</span></div>
+                    <div class="profile-detail"><span class="label">🎨 حالت</span><span class="value">روشن</span></div>
+                    <button class="logout-btn" id="logout-btn">🚪 خروج از حساب</button>
+                </div>
+                <div style="text-align:center;font-size:0.6rem;color:var(--brown-light);margin-top:8px;">
+                    ساخته شده با ❤️ در شکرستان
+                </div>
+            </div>
+
+        </div><!-- /page-content -->
+
+        <!-- BOTTOM NAV -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-page="home"><span class="icon">🏠</span><span class="label">خانه</span></button>
+            <button class="nav-item" data-page="notes"><span class="icon">📄</span><span class="label">جزوه‌ها</span></button>
+            <button class="nav-item" data-page="videos"><span class="icon">🎬</span><span class="label">ویدیوها</span></button>
+            <button class="nav-item" data-page="groups"><span class="icon">👥</span><span class="label">گروه‌ها</span></button>
+            <button class="nav-item" data-page="chat"><span class="icon">💬</span><span class="label">گفتگو</span></button>
+            <button class="nav-item" data-page="profile"><span class="icon">👤</span><span class="label">پروفایل</span></button>
+        </nav>
+    </div>
+
+    <!-- ==================== DETAIL OVERLAY ==================== -->
+    <div id="detail-overlay">
+        <div class="detail-card">
+            <button class="close-detail" id="close-detail">✕</button>
+            <div id="detail-content"></div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // =============================================
+        // DATA
+        // =============================================
+        const DATA = {
+            announcements: [
+                { title: 'کلاس آناتومی هفته آینده تغییر کرد', time: '۲ ساعت پیش', content: 'لطفا به برنامه جدید توجه کنید.' },
+                { title: 'جزوه فیزیولوژی نسخه ۳ منتشر شد', time: '۵ ساعت پیش', content: 'اصلاح نمودار تحریک قلب و بهبود کیفیت تصاویر.' },
+                { title: 'گروه جزوه‌نویسی ریاضی تشکیل شد', time: 'روز گذشته', content: 'برای ثبت نام به بخش گروه‌ها مراجعه کنید.' },
+            ],
+            notes: [{
+                id: 1,
+                title: 'قالب - جلسه ۴',
+                subject: 'فیزیولوژی',
+                version: '۳',
+                date: '۱۴۰۲/۰۳/۱۴',
+                size: '۲.۴ MB',
+                cover: '🧠',
+                description: 'در این جلسه ساختار بافت قلب و تحریک انقباض بررسی شده است.',
+                changelog: '• اصلاح نمودار تحریک قلب\n• اضافه شدن ۲ صفحه جدید\n• بهبود کیفیت تصاویر',
+                contributors: ['دکتر رضایی', 'مهندس کریمی'],
+                url: 'https://example.com/notes/physiology-v3.pdf'
+            }, {
+                id: 2,
+                title: 'مبانی آناتومی',
+                subject: 'آناتومی',
+                version: '۲',
+                date: '۱۴۰۲/۰۲/۲۸',
+                size: '۳.۱ MB',
+                cover: '🦴',
+                description: 'بررسی سیستم اسکلتی و عضلانی با رویکرد بالینی.',
+                changelog: '• اضافه شدن تصاویر جدید\n• اصلاح اشتباهات تایپی',
+                contributors: ['دکتر نوروزی'],
+                url: 'https://example.com/notes/anatomy-v2.pdf'
+            }, {
+                id: 3,
+                title: 'بیوشیمی - متابولیسم',
+                subject: 'بیوشیمی',
+                version: '۱',
+                date: '۱۴۰۲/۰۱/۲۰',
+                size: '۱.۸ MB',
+                cover: '🧪',
+                description: 'مسیرهای متابولیکی اصلی و تنظیم آنها.',
+                changelog: 'نسخه اولیه',
+                contributors: ['دکتر احمدی', 'دکتر موسوی'],
+                url: 'https://example.com/notes/biochem-v1.pdf'
+            }, {
+                id: 4,
+                title: 'فارماکولوژی پایه',
+                subject: 'داروشناسی',
+                version: '۲',
+                date: '۱۴۰۲/۰۲/۱۰',
+                size: '۲.۲ MB',
+                cover: '💊',
+                description: 'اصول فارماکوکینتیک و فارماکودینامیک.',
+                changelog: '• اضافه شدن بخش تداخلات دارویی',
+                contributors: ['دکتر صادقی'],
+                url: 'https://example.com/notes/pharma-v2.pdf'
+            }],
+            videos: [
+                { id: 1, title: 'جلسه ۱ - آناتومی قلب', duration: '۴۵:۲۰', thumb: '❤️',
+                url: 'https://www.youtube.com/watch?v=example1' },
+                { id: 2, title: 'جلسه ۲ - فیزیولوژی تنفس', duration: '۳۸:۱۵', thumb: '🫁',
+                url: 'https://www.youtube.com/watch?v=example2' },
+                { id: 3, title: 'جلسه ۳ - سیستم عصبی', duration: '۵۲:۰۸', thumb: '🧠',
+                url: 'https://www.youtube.com/watch?v=example3' },
+                { id: 4, title: 'جلسه ۴ - غدد درون‌ریز', duration: '۴۱:۳۳', thumb: '🧬',
+                url: 'https://www.youtube.com/watch?v=example4' },
+            ],
+            groups: [{
+                id: 1,
+                name: 'گروه جزوه‌نویسی فیزیولوژی',
+                members: ['دکتر رضایی', 'مهندس کریمی', 'سارا م.', 'علی ر.', 'نرگس ک.', 'پیمان ش.', 'زهرا ن.',
+                    'محمدرضا ص.', 'فاطمه ع.', 'حسین ط.', 'مریم د.', 'احمد گ.'
+                ],
+                tasks: [
+                    { id: 1, title: 'بررسی صحت تنظیم عصبی', assignee: 'دکتر رضایی', status: 'in-progress' },
+                    { id: 2, title: 'تکمیل بخش رفاه', assignee: 'سارا م.', status: 'done' },
+                    { id: 3, title: 'طراحی نمودار قلب', assignee: 'علی ر.', status: 'in-progress' },
+                    { id: 4, title: 'ویرایش نهایی جزوه', assignee: 'نرگس ک.', status: 'todo' },
+                ]
+            }, {
+                id: 2,
+                name: 'گروه جزوه‌نویسی آناتومی',
+                members: ['دکتر نوروزی', 'پیمان ش.', 'زهرا ن.', 'محمدرضا ص.', 'فاطمه ع.'],
+                tasks: [
+                    { id: 5, title: 'بررسی استخوان‌های دست', assignee: 'دکتر نوروزی', status: 'done' },
+                    { id: 6, title: 'تصویربرداری از مفاصل', assignee: 'زهرا ن.', status: 'in-progress' },
+                ]
+            }, {
+                id: 3,
+                name: 'گروه جزوه‌نویسی بیوشیمی',
+                members: ['دکتر احمدی', 'دکتر موسوی', 'حسین ط.', 'مریم د.', 'احمد گ.'],
+                tasks: [
+                    { id: 7, title: 'مسیر گلیکولیز', assignee: 'دکتر احمدی', status: 'done' },
+                    { id: 8, title: 'چرخه کربس', assignee: 'دکتر موسوی', status: 'in-progress' },
+                    { id: 9, title: 'زنجیره انتقال الکترون', assignee: 'حسین ط.', status: 'todo' },
+                ]
+            }],
+            publicChat: [
+                { user: 'سارا م.', msg: 'سلام به همه! کی آزمون فیزیولوژی شروع میشه؟', time: '۱۲:۳۰' },
+                { user: 'علی ر.', msg: 'منم همین سوال رو دارم. استاد گفت هفته بعد.', time: '۱۲:۳۲' },
+                { user: 'نرگس ک.', msg: 'جزوه جدید رو خوندم، عالی بود!', time: '۱۲:۳۵' },
+                { user: 'پیمان ش.', msg: 'ممنون از گروه جزوه‌نویسی 🙏', time: '۱۲:۴۰' },
+            ],
+            anonChat: [
+                { user: '🕵️ کاربر ناشناس', msg: 'سلام سازندگان! واقعا جزوه‌هاتون عالیه.', time: '۱۴:۲۰' },
+                { user: '🧔🏽 اسکندر', msg: 'خوشحالیم که مفید بوده! سوالی دارید بپرسید.', time: '۱۴:۲۲' },
+                { user: '🕵️ کاربر ناشناس', msg: 'چه زمانی جزوه بعدی منتشر میشه؟', time: '۱۴:۲۵' },
+            ],
+            collabCalls: [
+                { title: 'نیاز به همکاری در جزوه ریاضی', group: 'گروه ریاضی', time: '۳ ساعت پیش' },
+                { title: 'فراخوان برای تصویرسازی جزوه شیمی', group: 'گروه شیمی', time: 'روز گذشته' },
+            ]
+        };
+
+        // =============================================
+        // STATE
+        // =============================================
+        let currentPage = 'home';
+        let currentGroupId = null;
+        let isLoggedIn = false;
+
+        // =============================================
+        // DOM REFS
+        // =============================================
+        const $ = (sel) => document.querySelector(sel);
+        const $$ = (sel) => document.querySelectorAll(sel);
+
+        const splash = $('#splash');
+        const auth = $('#auth');
+        const app = $('#app');
+        const toast = $('#toast');
+
+        const pages = {
+            home: $('#page-home'),
+            notes: $('#page-notes'),
+            videos: $('#page-videos'),
+            groups: $('#page-groups'),
+            chat: $('#page-chat'),
+            profile: $('#page-profile'),
+        };
+
+        const navItems = $$('.bottom-nav .nav-item');
+        const detailOverlay = $('#detail-overlay');
+        const detailContent = $('#detail-content');
+
+        // =============================================
+        // UTILITY
+        // =============================================
+        function showToast(msg, duration = 2500) {
+            toast.textContent = msg;
+            toast.classList.add('show');
+            clearTimeout(toast._timer);
+            toast._timer = setTimeout(() => toast.classList.remove('show'), duration);
+        }
+
+        function formatDate(d) {
+            return d;
+        }
+
+        // =============================================
+        // RENDER FUNCTIONS
+        // =============================================
+
+        function renderAnnouncements() {
+            const el = $('#announcements-list');
+            el.innerHTML = DATA.announcements.map(a => `
+                <div style="padding:8px 0;border-bottom:1px dashed var(--beige-dark);">
+                    <div style="font-weight:600;font-size:0.9rem;">${a.title}</div>
+                    <div style="font-size:0.8rem;color:var(--brown-light);">${a.content}</div>
+                    <div style="font-size:0.6rem;color:var(--brown-light);margin-top:2px;">${a.time}</div>
+                </div>
+            `).join('');
+        }
+
+        function renderHomeNotes() {
+            const el = $('#home-notes');
+            const recent = DATA.notes.slice(0, 4);
+            el.innerHTML = recent.map(n => `
+                <div class="note-card" onclick="openNoteDetail(${n.id})">
+                    <div class="cover">${n.cover}</div>
+                    <div class="n-title">${n.title}</div>
+                    <div class="n-sub">${n.subject}</div>
+                    <div class="n-date">${n.date}</div>
+                </div>
+            `).join('');
+        }
+
+        function renderHomeVideos() {
+            const el = $('#home-videos');
+            el.innerHTML = DATA.videos.slice(0, 3).map(v => `
+                <div class="video-item" onclick="openVideo('${v.url}')">
+                    <div class="thumb">${v.thumb}</div>
+                    <div class="v-info">
+                        <div class="v-title">${v.title}</div>
+                        <div class="v-meta">⏱ ${v.duration}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderCollabCalls() {
+            const el = $('#collab-calls');
+            el.innerHTML = DATA.collabCalls.map(c => `
+                <div style="padding:6px 0;border-bottom:1px dashed var(--beige-dark);font-size:0.85rem;">
+                    <span style="font-weight:600;">${c.title}</span>
+                    <span style="color:var(--brown-light);font-size:0.7rem;margin-right:8px;">${c.group}</span>
+                    <span style="color:var(--brown-light);font-size:0.6rem;float:left;">${c.time}</span>
+                </div>
+            `).join('');
+        }
+
+        function renderNotesGrid(filter = '') {
+            const el = $('#notes-grid');
+            const items = DATA.notes.filter(n =>
+                n.title.includes(filter) || n.subject.includes(filter)
+            );
+            if (!items.length) {
+                el.innerHTML =
+                    `<div style="grid-column:1/-1;text-align:center;padding:30px 0;color:var(--brown-light);">🧔🏽 جزوه‌ای یافت نشد!</div>`;
+                return;
+            }
+            el.innerHTML = items.map(n => `
+                <div class="note-card" onclick="openNoteDetail(${n.id})">
+                    <div class="cover">${n.cover}</div>
+                    <div class="n-title">${n.title}</div>
+                    <div class="n-sub">${n.subject}</div>
+                    <div class="n-date">${n.date}</div>
+                </div>
+            `).join('');
+        }
+
+        function renderVideos() {
+            const el = $('#videos-list');
+            el.innerHTML = DATA.videos.map(v => `
+                <div class="video-item" onclick="openVideo('${v.url}')">
+                    <div class="thumb">${v.thumb}</div>
+                    <div class="v-info">
+                        <div class="v-title">${v.title}</div>
+                        <div class="v-meta">⏱ ${v.duration}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderGroups() {
+            const el = $('#groups-list');
+            el.innerHTML = DATA.groups.map(g => `
+                <div class="group-card" onclick="openGroupDetail(${g.id})">
+                    <div class="g-name">👥 ${g.name}</div>
+                    <div class="g-meta">${g.members.length} عضو • ${g.tasks.length} وظیفه</div>
+                </div>
+            `).join('');
+        }
+
+        function renderGroupDetail(groupId) {
+            const g = DATA.groups.find(x => x.id === groupId);
+            if (!g) return;
+            const container = $('#group-detail-content');
+            const membersStr = g.members.map(m => `<span style="background:var(--beige-dark);padding:2px 10px;border-radius:40px;font-size:0.7rem;display:inline-block;margin:2px;">${m}</span>`)
+                .join('');
+
+            // Kanban columns
+            const todo = g.tasks.filter(t => t.status === 'todo');
+            const inProgress = g.tasks.filter(t => t.status === 'in-progress');
+            const done = g.tasks.filter(t => t.status === 'done');
+
+            const taskCard = (t) => `
+                <div class="kanban-task">
+                    <div>${t.title}</div>
+                    <div class="task-assign">👤 ${t.assignee}</div>
+                </div>
+            `;
+
+            container.innerHTML = `
+                <div class="card">
+                    <div class="card-title">📋 ${g.name}</div>
+                    <div class="card-sub">${g.members.length} عضو</div>
+                    <div style="margin:8px 0 4px;display:flex;flex-wrap:wrap;gap:4px;">${membersStr}</div>
+                </div>
+
+                <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+                    <button class="btn-primary" style="flex:1;padding:10px;font-size:0.8rem;background:var(--gold);box-shadow:none;" onclick="showToast('✅ وظیفه جدید ایجاد شد (نمایشی)')">➕ وظیفه جدید</button>
+                    <button class="btn-primary" style="flex:1;padding:10px;font-size:0.8rem;background:var(--turquoise);box-shadow:none;" onclick="showToast('📎 لینک آپلود فایل: upload.shakeristan.ir')">📎 آپلود فایل</button>
+                </div>
+
+                <div class="kanban">
+                    <div class="kanban-col">
+                        <h4>📌 انجام نشده</h4>
+                        ${todo.map(taskCard).join('') || '<div style="font-size:0.7rem;color:var(--brown-light);text-align:center;">خالی</div>'}
+                    </div>
+                    <div class="kanban-col">
+                        <h4>⚡ در حال انجام</h4>
+                        ${inProgress.map(taskCard).join('') || '<div style="font-size:0.7rem;color:var(--brown-light);text-align:center;">خالی</div>'}
+                    </div>
+                    <div class="kanban-col">
+                        <h4>✅ انجام شده</h4>
+                        ${done.map(taskCard).join('') || '<div style="font-size:0.7rem;color:var(--brown-light);text-align:center;">خالی</div>'}
+                    </div>
+                </div>
+
+                <div style="margin-top:12px;padding:10px;background:var(--beige-light);border-radius:10px 4px 10px 4px;border-right:4px solid var(--gold);font-size:0.8rem;">
+                    <span style="font-weight:600;">پیشرفت کلی:</span>
+                    ${Math.round(done.length / (g.tasks.length || 1) * 100)}% (${done.length}/${g.tasks.length})
+                </div>
+            `;
+        }
+
+        function renderPublicChat() {
+            const el = $('#public-chat');
+            el.innerHTML = DATA.publicChat.map(m => `
+                <div class="chat-msg">
+                    <div class="msg-user">${m.user}</div>
+                    ${m.msg}
+                    <div class="msg-time">${m.time}</div>
+                </div>
+            `).join('');
+        }
+
+        function renderAnonChat() {
+            const el = $('#anon-chat');
+            el.innerHTML = DATA.anonChat.map(m => `
+                <div class="chat-msg ${m.user.includes('اسکندر') ? 'own' : ''}">
+                    <div class="msg-user">${m.user}</div>
+                    ${m.msg}
+                    <div class="msg-time">${m.time}</div>
+                </div>
+            `).join('');
+        }
+
+        // =============================================
+        // DETAIL OVERLAY
+        // =============================================
+        function openNoteDetail(id) {
+            const n = DATA.notes.find(x => x.id === id);
+            if (!n) return;
+            detailContent.innerHTML = `
+                <div class="detail-cover">${n.cover}</div>
+                <div class="detail-title">${n.title}</div>
+                <div class="detail-meta">📚 ${n.subject} • نسخه ${n.version} • ${n.date} • ${n.size}</div>
+                <div class="detail-desc">${n.description}</div>
+                <div class="detail-changelog"><strong>تغییرات نسخه ${n.version}:</strong><br>${n.changelog.replace(/\n/g, '<br>')}</div>
+                <div style="font-size:0.75rem;color:var(--brown-light);margin:4px 0;">تهیه‌کنندگان: ${n.contributors.join('، ')}</div>
+                <button class="detail-download-btn" onclick="downloadNote('${n.url}')">📥 دانلود جزوه</button>
+            `;
+            detailOverlay.classList.add('open');
+        }
+
+        function downloadNote(url) {
+            showToast('📥 در حال دانلود از سرور خارجی...');
+            setTimeout(() => {
+                window.open(url, '_blank');
+                showToast('✅ دانلود شروع شد');
+            }, 800);
+        }
+
+        function openVideo(url) {
+            showToast('🎬 در حال باز کردن ویدیو...');
+            setTimeout(() => window.open(url, '_blank'), 400);
+        }
+
+        // =============================================
+        // GROUP NAV
+        // =============================================
+        function openGroupDetail(id) {
+            currentGroupId = id;
+            $('#groups-list').style.display = 'none';
+            $('#group-detail').style.display = 'block';
+            renderGroupDetail(id);
+        }
+
+        // =============================================
+        // AUTH
+        // =============================================
+        let authTab = 'phone';
+
+        function switchAuthTab(tab) {
+            authTab = tab;
+            $$('.auth-tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+            $('#phone-form').classList.toggle('hidden', tab !== 'phone');
+            $('#email-form').classList.toggle('hidden', tab !== 'email');
+            // Reset OTP visibility
+            $('#phone-otp-group').style.display = 'none';
+            $('#email-otp-group').style.display = 'none';
+            const btn = tab === 'phone' ? $('#phone-login-btn') : $('#email-login-btn');
+            btn.textContent = tab === 'phone' ? 'ورود با تلفن' : 'ورود با ایمیل';
+        }
+
+        function handleLogin(tab) {
+            const otpGroup = tab === 'phone' ? $('#phone-otp-group') : $('#email-otp-group');
+            const btn = tab === 'phone' ? $('#phone-login-btn') : $('#email-login-btn');
+
+            if (otpGroup.style.display === 'none') {
+                // Show OTP
+                otpGroup.style.display = 'block';
+                btn.textContent = 'تایید کد';
+                showToast('📨 کد تایید ارسال شد');
+                // Auto-fill OTP for demo
+                setTimeout(() => {
+                    const inputs = otpGroup.querySelectorAll('.otp');
+                    const code = '۱۲۳۴۵۶';
+                    inputs.forEach((inp, i) => {
+                        if (i < code.length) inp.value = code[i];
+                    });
+                    showToast('✅ کد به صورت خودکار پر شد');
+                }, 600);
+            } else {
+                // Verify OTP
+                const inputs = otpGroup.querySelectorAll('.otp');
+                const code = Array.from(inputs).map(inp => inp.value).join('');
+                if (code.length === 6) {
+                    showToast('🎉 خوش آمدید به شکرستان!');
+                    setTimeout(() => {
+                        isLoggedIn = true;
+                        auth.classList.add('hidden');
+                        app.classList.add('active');
+                        renderAll();
+                    }, 500);
+                } else {
+                    showToast('⚠️ لطفاً کد ۶ رقمی را وارد کنید');
+                }
+            }
+        }
+
+        // =============================================
+        // CHAT
+        // =============================================
+        function sendPublicMsg() {
+            const input = $('#public-msg-input');
+            const text = input.value.trim();
+            if (!text) return;
+            DATA.publicChat.push({ user: 'شما', msg: text, time: new Date().toLocaleTimeString('fa-IR', { hour: '2-digit',
+                    minute: '2-digit' }) });
+            renderPublicChat();
+            input.value = '';
+            $('#public-chat').scrollTop = $('#public-chat').scrollHeight;
+        }
+
+        function sendAnonMsg() {
+            const input = $('#anon-msg-input');
+            const text = input.value.trim();
+            if (!text) return;
+            DATA.anonChat.push({ user: '🕵️ کاربر ناشناس', msg: text, time: new Date().toLocaleTimeString('fa-IR', { hour: '2-digit',
+                    minute: '2-digit' }) });
+            renderAnonChat();
+            input.value = '';
+            $('#anon-chat').scrollTop = $('#anon-chat').scrollHeight;
+            // Auto-reply from Eskandar
+            if (text.includes('سلام') || text.includes('درود')) {
+                setTimeout(() => {
+                    DATA.anonChat.push({ user: '🧔🏽 اسکندر', msg: 'سلام رفیق! خوش آمدی به چت ناشناس 🙌', time: new Date()
+                            .toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' }) });
+                    renderAnonChat();
+                }, 1000);
+            }
+        }
+
+        // =============================================
+        // NAVIGATION
+        // =============================================
+        function navigateTo(page) {
+            currentPage = page;
+            Object.keys(pages).forEach(key => {
+                pages[key].classList.toggle('active', key === page);
+            });
+            navItems.forEach(item => {
+                item.classList.toggle('active', item.dataset.page === page);
+            });
+            // Scroll to top
+            document.getElementById('page-content').scrollTop = 0;
+            // If groups, reset detail view
+            if (page !== 'groups') {
+                $('#groups-list').style.display = 'block';
+                $('#group-detail').style.display = 'none';
+                currentGroupId = null;
+            }
+            // Re-render some sections
+            if (page === 'home') renderAll();
+            if (page === 'notes') renderNotesGrid();
+            if (page === 'videos') renderVideos();
+            if (page === 'groups') renderGroups();
+            if (page === 'chat') { renderPublicChat();
+                renderAnonChat(); }
+        }
+
+        // =============================================
+        // RENDER ALL
+        // =============================================
+        function renderAll() {
+            renderAnnouncements();
+            renderHomeNotes();
+            renderHomeVideos();
+            renderCollabCalls();
+            renderNotesGrid();
+            renderVideos();
+            renderGroups();
+            renderPublicChat();
+            renderAnonChat();
+            if (currentGroupId) renderGroupDetail(currentGroupId);
+        }
+
+        // =============================================
+        // SUB TABS (Chat)
+        // =============================================
+        let currentSub = 'public';
+
+        function switchSubTab(tab) {
+            currentSub = tab;
+            $$('.sub-tabs button').forEach(b => b.classList.toggle('active', b.dataset.sub === tab));
+            $('#sub-public').classList.toggle('active', tab === 'public');
+            $('#sub-anonymous').classList.toggle('active', tab === 'anonymous');
+        }
+
+        // =============================================
+        // INIT
+        // =============================================
+        function init() {
+            // Splash
+            setTimeout(() => {
+                splash.classList.add('fade-out');
+                setTimeout(() => {
+                    splash.style.display = 'none';
+                    // Show auth
+                    auth.classList.remove('hidden');
+                }, 800);
+            }, 1800);
+
+            // Auth tabs
+            $$('.auth-tabs button').forEach(btn => {
+                btn.addEventListener('click', () => switchAuthTab(btn.dataset.tab));
+            });
+
+            // Phone login
+            $('#phone-login-btn').addEventListener('click', () => handleLogin('phone'));
+
+            // Email login
+            $('#email-login-btn').addEventListener('click', () => handleLogin('email'));
+
+            // OTP auto-advance
+            $$('.otp').forEach((inp, idx, arr) => {
+                inp.addEventListener('input', () => {
+                    if (inp.value.length === 1 && idx < arr.length - 1) {
+                        arr[idx + 1].focus();
+                    }
+                });
+                inp.addEventListener('keydown', (e) => {
+                    if (e.key === 'Backspace' && !inp.value && idx > 0) {
+                        arr[idx - 1].focus();
+                    }
+                });
+            });
+
+            // Bottom nav
+            navItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    navigateTo(item.dataset.page);
+                });
+            });
+
+            // Detail close
+            $('#close-detail').addEventListener('click', () => {
+                detailOverlay.classList.remove('open');
+            });
+            detailOverlay.addEventListener('click', (e) => {
+                if (e.target === detailOverlay) detailOverlay.classList.remove('open');
+            });
+
+            // Chat send
+            $('#public-send-btn').addEventListener('click', sendPublicMsg);
+            $('#public-msg-input').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') sendPublicMsg();
+            });
+            $('#anon-send-btn').addEventListener('click', sendAnonMsg);
+            $('#anon-msg-input').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') sendAnonMsg();
+            });
+
+            // Sub tabs
+            $$('.sub-tabs button').forEach(btn => {
+                btn.addEventListener('click', () => switchSubTab(btn.dataset.sub));
+            });
+
+            // Logout
+            $('#logout-btn').addEventListener('click', () => {
+                if (confirm('آیا از خروج از حساب خود مطمئن هستید؟')) {
+                    isLoggedIn = false;
+                    app.classList.remove('active');
+                    auth.classList.remove('hidden');
+                    showToast('🚪 خارج شدید');
+                    // Reset auth forms
+                    $('#phone-otp-group').style.display = 'none';
+                    $('#email-otp-group').style.display = 'none';
+                    $('#phone-login-btn').textContent = 'ورود با تلفن';
+                    $('#email-login-btn').textContent = 'ورود با ایمیل';
+                    $$('.otp').forEach(inp => inp.value = '');
+                }
+            });
+
+            // Search
+            $('#note-search').addEventListener('input', (e) => {
+                renderNotesGrid(e.target.value.trim());
+            });
+
+            // Initial render
+            renderAll();
+            navigateTo('home');
+        }
+
+        // =============================================
+        // SERVICE WORKER (PWA)
+        // =============================================
+        if ('serviceWorker' in navigator) {
+            // Register a minimal service worker from a data URI
+            const swCode = `
+                self.addEventListener('install', e => {
+                    e.waitUntil(
+                        caches.open('shakeristan-v1').then(c => {
+                            return c.addAll([
+                                '/',
+                                '/index.html'
+                            ]);
+                        })
+                    );
+                });
+                self.addEventListener('fetch', e => {
+                    e.respondWith(
+                        caches.match(e.request).then(r => r || fetch(e.request))
+                    );
+                });
+            `;
+            const blob = new Blob([swCode], { type: 'application/javascript' });
+            const swUrl = URL.createObjectURL(blob);
+            navigator.serviceWorker.register(swUrl, { scope: '/' })
+                .then(() => console.log('SW registered'))
+                .catch(() => console.log('SW registration skipped'));
+        }
+
+        // =============================================
+        // START
+        // =============================================
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
